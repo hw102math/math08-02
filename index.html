@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>國小一年級：10以內應用問題大冒險（注音版 v3）</title>
+<style>
+  :root {
+    --primary: #FF8A00;
+    --primary-dark: #E07000;
+    --secondary: #4CAF50;
+    --secondary-dark: #388E3C;
+    --accent: #2196F3;
+    --accent-dark: #1976D2;
+    --purple: #9C27B0;
+    --purple-dark: #7B1FA2;
+    --bg: #F1F8E9;
+    --card: #FFFFFF;
+    --text: #333333;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background-color: var(--bg);
+    background-image: radial-gradient(#C5E1A5 2px, transparent 2px);
+    background-size: 28px 28px;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  /* 台灣國小標準右側直式注音排版（固定等寬垂直中線對齊聲符/韻符/結合韻 + 聲調精準定位） */
+  .zy-word {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+  }
+
+  .zy-char {
+    line-height: 1.1;
+  }
+
+  .zy-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.4em;
+    line-height: 1.05;
+    font-weight: 800;
+    color: #37474F;
+    margin-left: 2px;
+    width: 1.45em;
+    flex-shrink: 0;
+    font-family: "Bopomofo", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  .zy-neutral {
+    width: 1.1em;
+    text-align: center;
+    font-size: 0.95em;
+    line-height: 0.6;
+    margin-bottom: 1px;
+  }
+
+  .zy-sym {
+    display: block;
+    width: 1.1em;
+    text-align: center;
+    line-height: 1.05;
+    position: relative;
+  }
+
+  .zy-tone {
+    position: absolute;
+    left: 1.02em;
+    top: -0.22em;
+    font-size: 0.92em;
+    line-height: 0.8;
+    font-weight: 900;
+    pointer-events: none;
+  }
+
+  body.hide-bopomofo .zy-box {
+    display: none;
+  }
+
+  .top-nav {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 2px dashed #BDBDBD;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.06);
+  }
+
+  .status-pill.connected {
+    border: 2px solid #4CAF50;
+    background: #E8F5E9;
+    color: #2E7D32;
+  }
+
+  .nav-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    background: #FFFFFF;
+    border: 2px solid #E0E0E0;
+    padding: 8px 14px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #E0E0E0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-btn:active {
+    transform: translateY(3px);
+    box-shadow: none;
+  }
+
+  .nav-btn.teacher {
+    background: #F3E5F5;
+    border-color: #CE93D8;
+    color: #6A1B9A;
+    box-shadow: 0 3px 0 #CE93D8;
+  }
+
+  .nav-btn.rank {
+    background: #FFF3E0;
+    border-color: #FFB74D;
+    color: #E65100;
+    box-shadow: 0 3px 0 #FFB74D;
+  }
+
+  .container {
+    width: 94%;
+    max-width: 840px;
+    background: var(--card);
+    border-radius: 28px;
+    padding: 24px;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.08);
+    border: 4px solid #AED581;
+    margin-bottom: 24px;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  h1 {
+    text-align: center;
+    color: #2E7D32;
+    font-size: 1.95rem;
+    margin: 4px 0 16px 0;
+  }
+
+  .section-box {
+    background: #FAFAFA;
+    border: 2px solid #EEEEEE;
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-weight: 900;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    color: #424242;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .seat-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 520px) {
+    .seat-grid { grid-template-columns: repeat(5, 1fr); }
+  }
+
+  .seat-btn {
+    padding: 10px 0;
+    border-radius: 12px;
+    border: 2px solid #E0E0E0;
+    background: #FFFFFF;
+    font-size: 1.1rem;
+    font-weight: 900;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .seat-btn.selected {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary-dark);
+    box-shadow: 0 4px 0 var(--primary-dark);
+  }
+
+  .seat-btn.done::after {
+    content: "✓";
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #4CAF50;
+    color: white;
+    font-size: 0.7rem;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .input-group {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #666;
+    margin-bottom: 4px;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid #DDD;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-family: inherit;
+    user-select: text;
+  }
+
+  .mode-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .mode-pill {
+    flex: 1;
+    min-width: 120px;
+    padding: 10px;
+    text-align: center;
+    border-radius: 14px;
+    border: 2px solid #E0E0E0;
+    background: #FFF;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mode-pill.active {
+    background: #E8F5E9;
+    border-color: var(--secondary);
+    color: var(--secondary-dark);
+  }
+
+  .big-start-btn {
+    width: 100%;
+    padding: 18px;
+    border-radius: 20px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 7px 0 var(--primary-dark);
+    margin-top: 8px;
+  }
+
+  .big-start-btn:active {
+    transform: translateY(5px);
+    box-shadow: 0 2px 0 var(--primary-dark);
+  }
+
+  /* 遊戲主畫面 */
+  .game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #F1F8E9;
+    padding: 12px 16px;
+    border-radius: 18px;
+    margin-bottom: 14px;
+    font-weight: 900;
+    font-size: 1.05rem;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .progress-bar-wrap {
+    width: 100%;
+    height: 14px;
+    background: #EEEEEE;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    width: 5%;
+    background: linear-gradient(90deg, #66BB6A, #FFA726);
+    transition: width 0.3s ease;
+  }
+
+  /* 應用題故事卡片 */
+  .story-card {
+    background: #FFFDF7;
+    border: 3px solid #FFE082;
+    border-radius: 24px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .story-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .type-badge {
+    background: #FFF3E0;
+    color: #E65100;
+    border: 2px solid #FFCC80;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 900;
+  }
+
+  .tts-btn {
+    background: #E3F2FD;
+    color: #1565C0;
+    border: 2px solid #90CAF9;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 0 #90CAF9;
+  }
+
+  .tts-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+
+  .story-text {
+    font-size: 1.9rem;
+    line-height: 2.4;
+    font-weight: 800;
+    color: #263238;
+    letter-spacing: 1px;
+    margin: 10px 0;
+    word-break: keep-all;
+  }
+
+  @media (max-width: 520px) {
+    .story-text { font-size: 1.5rem; line-height: 2.25; }
+  }
+
+  .kw-add {
+    background: #C8E6C9;
+    color: #1B5E20;
+    padding: 4px 8px;
+    border-radius: 10px;
+    border-bottom: 3px solid #66BB6A;
+    display: inline-flex;
+    align-items: center;
+    margin: 2px 3px;
+  }
+
+  .kw-sub {
+    background: #FFCDD2;
+    color: #B71C1C;
+    padding: 4px 8px;
+    border-radius: 10px;
+    border-bottom: 3px solid #EF5350;
+    display: inline-flex;
+    align-items: center;
+    margin: 2px 3px;
+  }
+
+  .kw-num {
+    color: #0D47A1;
+    font-size: 2rem;
+    font-weight: 900;
+    padding: 0 5px;
+    vertical-align: middle;
+  }
+
+  /* 視覺圖解區 */
+  .visual-helper {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 2px dashed #FFE082;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .visual-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #FFFFFF;
+    padding: 8px 14px;
+    border-radius: 14px;
+    border: 2px solid #EEEEEE;
+  }
+
+  .visual-label {
+    font-size: 0.95rem;
+    font-weight: 900;
+    color: #555;
+    min-width: 85px;
+  }
+
+  .item-icon {
+    font-size: 1.75rem;
+    position: relative;
+    display: inline-block;
+    line-height: 1;
+  }
+
+  .item-icon.crossed { opacity: 0.35; }
+  .item-icon.crossed::after {
+    content: "✖";
+    position: absolute;
+    left: 2px;
+    top: 0px;
+    color: #D32F2F;
+    font-size: 1.65rem;
+    font-weight: 900;
+  }
+
+  /* 兩步驟解題區 */
+  .step-box {
+    background: #F5FAFF;
+    border: 3px solid #BBDEFB;
+    border-radius: 22px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .step-instruction {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #1565C0;
+    margin-bottom: 14px;
+    line-height: 2.05;
+  }
+
+  .eq-choices {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 480px) {
+    .eq-choices { grid-template-columns: 1fr; }
+  }
+
+  .eq-choice-btn {
+    padding: 16px 12px;
+    border-radius: 18px;
+    background: #FFFFFF;
+    border: 3px solid #90CAF9;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #1A237E;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #90CAF9;
+    transition: transform 0.1s;
+  }
+
+  .eq-choice-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #90CAF9;
+  }
+
+  .eq-choice-btn.wrong-shake {
+    background: #FFEBEE;
+    border-color: #EF5350;
+    color: #C62828;
+    box-shadow: 0 4px 0 #EF5350;
+  }
+
+  .equation-solve-bar {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #1A237E;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .answer-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 76px;
+    height: 76px;
+    background: #FFFFFF;
+    border: 4px dashed var(--primary);
+    border-radius: 18px;
+    color: var(--primary-dark);
+    padding: 0 12px;
+  }
+
+  .numpad {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 520px) {
+    .numpad { grid-template-columns: repeat(4, 1fr); }
+    .equation-solve-bar { font-size: 2.3rem; }
+  }
+
+  .num-btn {
+    padding: 15px 0;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 3px solid #FFE082;
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: #333;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #FFD54F;
+  }
+
+  .num-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #FFD54F;
+  }
+
+  .feedback-toast {
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 900;
+    min-height: 36px;
+    margin: 8px 0 4px 0;
+  }
+
+  /* 結算與排行榜 */
+  .result-banner {
+    text-align: center;
+    background: linear-gradient(135deg, #E8F5E9, #DCEDC8);
+    padding: 20px;
+    border-radius: 22px;
+    margin-bottom: 18px;
+  }
+
+  .score-big {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #2E7D32;
+    line-height: 1.1;
+  }
+
+  .podium {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
+    margin: 20px 0;
+    min-height: 150px;
+  }
+
+  .podium-item {
+    flex: 1;
+    max-width: 150px;
+    text-align: center;
+    border-radius: 18px 18px 10px 10px;
+    padding: 12px 8px;
+    font-weight: 900;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+  }
+
+  .podium-1 { background: #FFD54F; height: 150px; order: 2; border: 3px solid #FFB300; }
+  .podium-2 { background: #E0E0E0; height: 125px; order: 1; border: 3px solid #BDBDBD; }
+  .podium-3 { background: #FFCCBC; height: 110px; order: 3; border: 3px solid #FF8A65; }
+
+  .rank-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+  }
+
+  .rank-table th, .rank-table td {
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 1px solid #EEEEEE;
+    font-weight: 700;
+  }
+
+  .rank-table th {
+    background: #F1F8E9;
+    color: #33691E;
+  }
+
+  .live-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .live-card {
+    background: #FFFFFF;
+    border: 2px solid #E0E0E0;
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .live-card.playing { border-color: #2196F3; background: #E3F2FD; }
+  .live-card.finished { border-color: #4CAF50; background: #E8F5E9; }
+
+  .wrong-item {
+    background: #FFF8E1;
+    border: 2px solid #FFE082;
+    padding: 10px 14px;
+    border-radius: 14px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #4E342E;
+    text-align: left;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.show { display: flex; }
+
+  .modal-box {
+    background: #FFFFFF;
+    width: 100%;
+    max-width: 600px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #F0F0F0;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .close-btn {
+    background: #EEEEEE;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .step-card {
+    background: #F8F9FA;
+    border-left: 5px solid var(--purple);
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+
+  .step-card input { user-select: text; }
+
+  .copy-code-btn {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .qr-box {
+    text-align: center;
+    background: #FFFDE7;
+    border: 2px dashed #FBC02D;
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="top-nav">
+    <div id="cloudStatusPill" class="status-pill" onclick="openCloudModal()">
+      ⚪ 單機模式 (點此設定雲端)
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn teacher" onclick="showScreen('teacherScreen')">📺 老師戰況大螢幕</button>
+      <button class="nav-btn rank" onclick="showScreen('rankScreen')">🏆 班級排行榜</button>
+      <button class="nav-btn" onclick="showScreen('homeScreen')">🏠 回首頁</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- 1. 首頁 -->
+    <div id="homeScreen" class="screen active">
+      <h1>📖 10以內應用問題大冒險（注音版）</h1>
+
+      <div class="section-box">
+        <div class="section-title">
+          <span>1️⃣ 請點選你的座號</span>
+          <span id="selectedSeatLabel" style="color: var(--primary-dark);">尚未選擇</span>
+        </div>
+        <div class="seat-grid" id="seatGrid"></div>
+        <div class="input-row">
+          <div class="input-group">
+            <label>或手動輸入座號 (1~50)</label>
+            <input type="number" id="manualSeatInput" min="1" max="50" placeholder="例如：12" oninput="onManualSeatInput(this.value)">
+          </div>
+          <div class="input-group">
+            <label>姓名 / 暱稱（選填）</label>
+            <input type="text" id="studentNameInput" maxlength="8" placeholder="例如：陳小華">
+          </div>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-title">
+          <span>2️⃣ 題型與輔助設定（每次 15 題）</span>
+          <div style="display:flex; gap:12px; font-size:0.9rem; flex-wrap:wrap;">
+            <label style="cursor:pointer;"><input type="checkbox" id="bopomofoDefault" checked onchange="toggleBopomofoFromCheckbox(this.checked)"> 顯示注音</label>
+            <label style="cursor:pointer;"><input type="checkbox" id="visualHelperDefault" checked> 畫圖小幫手</label>
+            <label style="cursor:pointer;"><input type="checkbox" id="autoTtsDefault" checked> 自動念題目</label>
+          </div>
+        </div>
+        <div class="mode-pills" id="modePills">
+          <div class="mode-pill active" data-mode="all" onclick="selectMode('all', this)">🌈 綜合應用題</div>
+          <div class="mode-pill" data-mode="add" onclick="selectMode('add', this)">➕ 合起來/又買了</div>
+          <div class="mode-pill" data-mode="sub" onclick="selectMode('sub', this)">➖ 吃掉/飛走/剩下</div>
+          <div class="mode-pill" data-mode="compare" onclick="selectMode('compare', this)">⚖️ 誰比誰多 / 少</div>
+        </div>
+      </div>
+
+      <button class="big-start-btn" onclick="startGame()">🚀 開始解題挑戰！</button>
+    </div>
+
+    <!-- 2. 答題畫面 -->
+    <div id="gameScreen" class="screen">
+      <div class="game-header">
+        <span id="playerBadge">🧑‍🎓 1 號</span>
+        <span id="qCounter">第 1 / 15 題</span>
+        <span id="scoreBadge">⭐ 10 分</span>
+        <span id="timerBadge">⏱️ 00:00</span>
+        <div style="display:flex; gap:6px;">
+          <button class="nav-btn" style="padding:4px 10px; font-size:0.85rem;" onclick="toggleBopomofo()">ㄅㄆㄇ 注音</button>
+          <button class="nav-btn" style="padding:4px 10px; font-size:0.85rem;" onclick="toggleVisualHelper()">🖼️ 圖解</button>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+
+      <!-- 應用問題故事區 -->
+      <div class="story-card">
+        <div class="story-top-bar">
+          <span class="type-badge" id="qTypeBadge">合起來有多少</span>
+          <button class="tts-btn" onclick="speakCurrentQuestion()">🔊 念題目給我聽</button>
+        </div>
+        <div class="story-text" id="storyText"></div>
+        <div class="visual-helper" id="visualHelperBox"></div>
+      </div>
+
+      <!-- 兩步驟作答區 -->
+      <div class="step-box" id="step1Box">
+        <div class="step-instruction" id="step1Instruction"></div>
+        <div class="eq-choices" id="eqChoicesBox"></div>
+      </div>
+
+      <div class="step-box" id="step2Box" style="display:none; background:#FFFDE7; border-color:#FFE082;">
+        <div class="step-instruction" style="color:#E65100;" id="step2Instruction"></div>
+        <div class="equation-solve-bar">
+          <span id="solveA">3</span>
+          <span id="solveOp">+</span>
+          <span id="solveB">4</span>
+          <span>=</span>
+          <span class="answer-slot" id="answerSlot">?</span>
+          <span id="solveUnit" style="font-size:1.85rem; color:#555;">個</span>
+        </div>
+        <div class="numpad" id="numpad"></div>
+      </div>
+
+      <div class="feedback-toast" id="feedbackToast"></div>
+    </div>
+
+    <!-- 3. 個人結算畫面 -->
+    <div id="resultScreen" class="screen">
+      <div class="result-banner">
+        <div style="font-size: 1.2rem; font-weight: 900; color: #33691E;" id="resultPlayerInfo">1 號 挑戰完成！</div>
+        <div class="score-big" id="finalScoreText">100 分</div>
+        <div style="font-weight: 700; color: #558B2F; margin-top: 6px;" id="finalTimeText">花費時間：45 秒 ｜ 目前班級第 1 名</div>
+        <div id="syncStatusMsg" style="font-size: 0.9rem; margin-top: 8px; color: #2E7D32; font-weight: 700;"></div>
+      </div>
+
+      <div id="wrongBookSection" class="section-box" style="display:none;">
+        <div class="section-title">📝 小小錯題本（再讀一次題目看看！）</div>
+        <div id="wrongList"></div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="big-start-btn" style="flex:1; background: var(--accent); box-shadow: 0 6px 0 var(--accent-dark); font-size:1.2rem;" onclick="showScreen('rankScreen')">🏆 查看全班排行榜</button>
+        <button class="big-start-btn" style="flex:1; font-size:1.2rem;" onclick="showScreen('homeScreen')">🔄 換下一位 / 再玩一次</button>
+      </div>
+    </div>
+
+    <!-- 4. 班級排行榜畫面 -->
+    <div id="rankScreen" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0; color:#E65100;">🏆 班級榮譽排行榜</h2>
+        <div style="display:flex; gap:8px;">
+          <button class="nav-btn" onclick="fetchCloudData(true)">🔄 立即更新</button>
+          <button class="nav-btn" onclick="exportCSV()">📥 匯出成績 (CSV)</button>
+          <button class="nav-btn" id="clearRankBtn" style="color:#D32F2F;" onclick="handleClearRecords()">🗑️ 清空紀錄</button>
+        </div>
+      </div>
+
+      <div class="podium" id="podiumBox"></div>
+
+      <table class="rank-table">
+        <thead>
+          <tr>
+            <th>名次</th>
+            <th>座號</th>
+            <th>姓名</th>
+            <th>最高分</th>
+            <th>時間</th>
+          </tr>
+        </thead>
+        <tbody id="rankTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- 5. 老師即時戰況大螢幕 -->
+    <div id="teacherScreen" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <h2 style="margin:0; color:#6A1B9A;">📺 老師即時戰況大螢幕</h2>
+          <div style="font-size:0.9rem; color:#666;" id="teacherSyncHint">每 5 秒自動同步全班載具作答進度</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="nav-btn" onclick="openCloudModal()">📲 顯示全班 QR Code</button>
+          <button class="nav-btn" onclick="fetchCloudData(true)">🔄 立即刷新</button>
+        </div>
+      </div>
+
+      <div id="liveStatsSummary" style="margin-top:12px; padding:12px; background:#F3E5F5; border-radius:14px; font-weight:700; color:#4A148C;">
+        目前連線人數：0 人 ｜ 已完賽：0 人
+      </div>
+
+      <div class="live-grid" id="liveGrid"></div>
+    </div>
+  </div>
+
+  <!-- 雲端連線設定精靈 Modal -->
+  <div class="modal-backdrop" id="cloudModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="margin:0; color: var(--purple-dark);">☁️ 老師雲端連線設定精靈</h3>
+        <button class="close-btn" onclick="closeCloudModal()">✕</button>
+      </div>
+
+      <div class="step-card">
+        <strong>第 1 步：複製 Google 試算表後端程式碼</strong>
+        <div style="font-size:0.9rem; color:#555; margin-top:4px;">
+          開啟新的 Google 試算表 →「擴充功能」→「Apps Script」，全選刪除原本內容並貼上以下程式碼：
+        </div>
+        <button class="copy-code-btn" onclick="copyAppsScript()">📋 一鍵複製後端程式碼</button>
+        <span id="copySuccessTip" style="color:#2E7D32; font-weight:700; margin-left:8px; font-size:0.9rem;"></span>
+      </div>
+
+      <div class="step-card">
+        <strong>第 2 步：部署並貼上 Google Apps Script 網址</strong>
+        <div style="font-size:0.9rem; color:#555; margin:4px 0 8px 0;">
+          在 Apps Script 點擊「部署」→「新增部署作業」→ 類型選「網頁應用程式」，誰可以存取設為「<strong>所有人</strong>」，貼上產生的 <code>/exec</code> 網址：
+        </div>
+        <input type="text" id="apiUrlInput" placeholder="https://script.google.com/macros/s/....../exec" style="width:100%; padding:10px; border-radius:10px; border:2px solid #CE93D8; font-size:0.95rem;">
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <button class="copy-code-btn" style="background: var(--secondary); flex:1; justify-content:center;" onclick="saveCloudUrl()">💾 儲存並測試連線</button>
+          <button class="nav-btn" onclick="disconnectCloud()">中斷連線</button>
+        </div>
+        <div id="connectionTestResult" style="margin-top:8px; font-size:0.9rem; font-weight:700;"></div>
+      </div>
+
+      <div id="qrSection" class="qr-box" style="display:none;">
+        <div style="font-weight:900; color:#F57F17; font-size:1.1rem; margin-bottom:6px;">📲 全班多載具專屬連線 QR Code</div>
+        <div style="font-size:0.85rem; color:#555; margin-bottom:8px; text-align:left;">
+          <strong>遊戲網頁公開網址</strong>（將此 HTML 上傳至 GitHub Pages 後，貼上公開網址即可自動產生 QR Code）：
+        </div>
+        <input type="text" id="publicGameUrlInput" placeholder="例如：https://您的帳號.github.io/word-problem/" oninput="generateShareQR()" style="width:100%; padding:8px 10px; border-radius:8px; border:2px solid #FBC02D; font-size:0.85rem; margin-bottom:10px;">
+        
+        <div id="qrcodeDisplay" style="margin: 8px 0;"></div>
+        
+        <div id="shareUrlBox" style="font-size:0.75rem; color:#555; word-break:break-all; margin-top:8px; background:#FFF; padding:8px; border-radius:8px; border:1px solid #EEE;"></div>
+        <button class="nav-btn" style="margin-top:8px; font-size:0.85rem;" onclick="copyShareUrl()">🔗 複製全班連線網址</button>
+        <div id="localFileWarn" style="display:none; color:#D32F2F; font-size:0.85rem; font-weight:700; margin-top:8px;">
+          ⚠️ 目前開啟的是本機檔案 (file://)！請先將此 HTML 上傳至 GitHub Pages 等公開網站空間，並把公開網址貼入上方欄位喔！
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const APPS_SCRIPT_TEMPLATE = `const SHEET_NAME = "WordProblemRank";
+
+function getOrCreateSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow(["seat", "name", "score", "time", "progress", "status", "updatedAt"]);
+  }
+  return sheet;
+}
+
+function doGet(e) {
+  const sheet = getOrCreateSheet();
+  const action = (e && e.parameter && e.parameter.action) ? e.parameter.action : "";
+  if (action === "clear") {
+    sheet.clear();
+    sheet.appendRow(["seat", "name", "score", "time", "progress", "status", "updatedAt"]);
+    return ContentService.createTextOutput(JSON.stringify({ status: "cleared" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  const rows = sheet.getDataRange().getValues();
+  const data = rows.slice(1).map(r => ({
+    seat: String(r[0]),
+    name: String(r[1]),
+    score: Number(r[2]) || 0,
+    time: Number(r[3]) || 0,
+    progress: Number(r[4]) || 0,
+    status: String(r[5] || "playing"),
+    updatedAt: r[6]
+  }));
+  return ContentService.createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.tryLock(5000);
+  try {
+    const sheet = getOrCreateSheet();
+    let payload = {};
+    if (e.parameter && e.parameter.data) {
+      payload = JSON.parse(e.parameter.data);
+    } else if (e.postData && e.postData.contents) {
+      payload = JSON.parse(e.postData.contents);
+    }
+    const seat = String(payload.seat || "");
+    if (!seat) {
+      return ContentService.createTextOutput(JSON.stringify({ status: "no_seat" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    const rows = sheet.getDataRange().getValues();
+    let rowIndex = -1;
+    for (let i = 1; i < rows.length; i++) {
+      if (String(rows[i][0]) === seat) {
+        rowIndex = i + 1;
+        break;
+      }
+    }
+    const now = new Date().toISOString();
+    if (rowIndex > 0) {
+      const oldScore = Number(rows[rowIndex - 1][2]) || 0;
+      const oldTime = Number(rows[rowIndex - 1][3]) || 999999;
+      const oldStatus = rows[rowIndex - 1][5];
+      if (payload.status === "finished" && oldStatus === "finished") {
+        const isBetter = payload.score > oldScore || (payload.score === oldScore && payload.time < oldTime);
+        if (isBetter) {
+          sheet.getRange(rowIndex, 2, 1, 6).setValues([[payload.name, payload.score, payload.time, payload.progress, "finished", now]]);
+        }
+      } else {
+        sheet.getRange(rowIndex, 2, 1, 6).setValues([[payload.name, payload.score, payload.time, payload.progress, payload.status, now]]);
+      }
+    } else {
+      sheet.appendRow([seat, payload.name, payload.score, payload.time, payload.progress, payload.status, now]);
+    }
+    return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}`;
+
+  /* 100% 完整覆蓋所有題目、單位與提示字的國字標準注音字典 */
+  const ZHUYIN_DICT = {
+    "盤": "ㄆㄢˊ", "子": "˙ㄗ", "裡": "ㄌㄧˇ", "有": "ㄧㄡˇ", "顆": "ㄎㄜ",
+    "紅": "ㄏㄨㄥˊ", "蘋": "ㄆㄧㄥˊ", "果": "ㄍㄨㄛˇ", "和": "ㄏㄢˋ",
+    "青": "ㄑㄧㄥ", "合": "ㄏㄜˊ", "起": "ㄑㄧˇ", "來": "ㄌㄞˊ",
+    "一": "ㄧ", "共": "ㄍㄨㄥˋ", "幾": "ㄐㄧˇ", "黃": "ㄏㄨㄤˊ",
+    "色": "ㄙㄜˋ", "小": "ㄒㄧㄠˇ", "鴨": "ㄧㄚ", "隻": "ㄓ",
+    "白": "ㄅㄞˊ", "池": "ㄔˊ", "塘": "ㄊㄤˊ", "草": "ㄘㄠˇ",
+    "莓": "ㄇㄟˊ", "蛋": "ㄉㄢˋ", "糕": "ㄍㄠ", "個": "˙ㄍㄜ",
+    "巧": "ㄑㄧㄠˇ", "克": "ㄎㄜˋ", "力": "ㄌㄧˋ", "桌": "ㄓㄨㄛ",
+    "上": "ㄕㄤˋ", "氣": "ㄑㄧˋ", "球": "ㄑㄧㄡˊ", "藍": "ㄌㄢˊ",
+    "明": "ㄇㄧㄥˊ", "手": "ㄕㄡˇ", "樹": "ㄕㄨˋ", "本": "ㄅㄣˇ",
+    "鳥": "ㄋㄧㄠˇ", "又": "ㄧㄡˋ", "飛": "ㄈㄟ", "了": "˙ㄌㄜ",
+    "現": "ㄒㄧㄢˋ", "在": "ㄗㄞˋ", "停": "ㄊㄧㄥˊ", "車": "ㄔㄜ",
+    "場": "ㄔㄤˇ", "原": "ㄩㄢˊ", "汽": "ㄑㄧˋ", "輛": "ㄌㄧㄤˋ",
+    "開": "ㄎㄞ", "華": "ㄏㄨㄚˊ", "貼": "ㄊㄧㄝ", "紙": "ㄓˇ",
+    "張": "ㄓㄤ", "媽": "ㄇㄚ", "送": "ㄙㄨㄥˋ", "他": "ㄊㄚ",
+    "魚": "ㄩˊ", "缸": "ㄍㄤ", "條": "ㄊㄧㄠˊ", "爸": "ㄅㄚˋ",
+    "放": "ㄈㄤˋ", "進": "ㄐㄧㄣˋ", "餅": "ㄅㄧㄥˇ", "乾": "ㄍㄢ",
+    "塊": "ㄎㄨㄞˋ", "弟": "ㄉㄧˋ", "吃": "ㄔ", "掉": "ㄉㄧㄠˋ",
+    "還": "ㄏㄞˊ", "剩": "ㄕㄥˋ", "下": "ㄒㄧㄚˋ", "香": "ㄒㄧㄤ",
+    "蕉": "ㄐㄧㄠ", "根": "ㄍㄣ", "猴": "ㄏㄡˊ", "摘": "ㄓㄞ",
+    "走": "ㄗㄡˇ", "美": "ㄇㄟˇ", "買": "ㄇㄞˇ", "鉛": "ㄑㄧㄢ",
+    "筆": "ㄅㄧˇ", "枝": "ㄓ", "給": "ㄍㄟˇ", "同": "ㄊㄨㄥˊ",
+    "學": "ㄒㄩㄝˊ", "地": "ㄉㄧˋ", "兔": "ㄊㄨˋ", "跑": "ㄆㄠˇ",
+    "哥": "ㄍㄜ", "糖": "ㄊㄤˊ", "妹": "ㄇㄟˋ", "比": "ㄅㄧˇ",
+    "多": "ㄉㄨㄛ", "少": "ㄕㄠˇ", "花": "ㄏㄨㄚ", "朵": "ㄉㄨㄛˇ",
+    "狗": "ㄍㄡˇ", "骨": "ㄍㄨˇ", "頭": "ㄊㄡˊ", "貓": "ㄇㄠ",
+    "籃": "ㄌㄢˊ", "足": "ㄗㄨˊ", "箱": "ㄒㄧㄤ",
+    "第": "ㄉㄧˋ", "步": "ㄅㄨˋ", "想": "ㄒㄧㄤˇ",
+    "要": "ㄧㄠˋ", "用": "ㄩㄥˋ", "加": "ㄐㄧㄚ", "法": "ㄈㄚˇ",
+    "是": "ㄕˋ", "減": "ㄐㄧㄢˇ", "請": "ㄑㄧㄥˇ", "點": "ㄉㄧㄢˇ",
+    "選": "ㄒㄩㄢˇ", "正": "ㄓㄥˋ", "確": "ㄑㄩㄝˋ", "算": "ㄙㄨㄢˋ",
+    "式": "ㄕˋ", "列": "ㄌㄧㄝˋ", "對": "ㄉㄨㄟˋ", "出": "ㄔㄨ",
+    "答": "ㄉㄚˊ", "案": "ㄢˋ"
+  };
+
+  /* 精準解析單字注音（每顆注音符號獨立置中於等寬垂直軌道，確保聲符、韻符、結合韻完全對齊） */
+  function buildZhuyinWordHtml(ch, zy) {
+    let isNeutral = false;
+    let tone = '';
+    let phonetics = zy;
+
+    if (phonetics.startsWith('˙')) {
+      isNeutral = true;
+      phonetics = phonetics.slice(1);
+    }
+    const lastCh = phonetics.slice(-1);
+    if (lastCh === 'ˊ' || lastCh === 'ˇ' || lastCh === 'ˋ') {
+      tone = lastCh;
+      phonetics = phonetics.slice(0, -1);
+    }
+
+    const chars = Array.from(phonetics);
+    let innerHtml = '';
+    if (isNeutral) {
+      innerHtml += '<span class="zy-neutral">˙</span>';
+    }
+    chars.forEach(function(sym, idx) {
+      const isLast = (idx === chars.length - 1);
+      innerHtml += '<span class="zy-sym">' + sym + (isLast && tone ? '<span class="zy-tone">' + tone + '</span>' : '') + '</span>';
+    });
+
+    return '<span class="zy-word"><span class="zy-char">' + ch + '</span><span class="zy-box">' + innerHtml + '</span></span>';
+  }
+
+  /* 自動將字串轉換為帶有標準右側直式注音的 HTML */
+  function toRuby(text) {
+    let out = '';
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ZHUYIN_DICT[ch]) {
+        out += buildZhuyinWordHtml(ch, ZHUYIN_DICT[ch]);
+      } else {
+        out += ch;
+      }
+    }
+    return out;
+  }
+
+  /* 國小一年級10以內應用題題庫產生器（涵蓋併加、添加、拿走、比較「比...多」與「比...少」） */
+  const STORY_TEMPLATES = [
+    // 1. 併加型（加法）
+    {
+      category: 'add',
+      badge: '➕ 併加型（合起來）',
+      visualType: 'combine',
+      build: function(a, b) {
+        const items = [
+          { name: '紅蘋果', nameB: '青蘋果', iconA: '🍎', iconB: '🍏', unit: '顆', place: '盤子裡', qObj: '蘋果' },
+          { name: '黃色小鴨', nameB: '白色小鴨', iconA: '🐤', iconB: '🦆', unit: '隻', place: '池塘裡', qObj: '小鴨' },
+          { name: '草莓蛋糕', nameB: '巧克力蛋糕', iconA: '🍰', iconB: '🧁', unit: '個', place: '桌子上', qObj: '蛋糕' },
+          { name: '紅色氣球', nameB: '藍色氣球', iconA: '🎈', iconB: '🔵', unit: '顆', place: '小明手上', qObj: '氣球' }
+        ];
+        const it = items[Math.floor(Math.random() * items.length)];
+        return {
+          a: a, b: b, op: '+', ans: a + b, unit: it.unit,
+          iconA: it.iconA, iconB: it.iconB,
+          labelA: it.name, labelB: it.nameB,
+          plainText: `${it.place}有 ${a} ${it.unit}${it.name}，和 ${b} ${it.unit}${it.nameB}，合起來一共有幾${it.unit}${it.qObj}？`,
+          richHtml: `${toRuby(it.place + '有')} <span class="kw-num">${a}</span> ${toRuby(it.unit + it.name + '，和')} <span class="kw-num">${b}</span> ${toRuby(it.unit + it.nameB + '，')}<span class="kw-add">${toRuby('合起來')}</span><span class="kw-add">${toRuby('一共有')}</span>${toRuby('幾' + it.unit + it.qObj + '？')}`
+        };
+      }
+    },
+    // 2. 添加型（加法）
+    {
+      category: 'add',
+      badge: '➕ 添加型（又來了）',
+      visualType: 'combine',
+      build: function(a, b) {
+        const items = [
+          { subj: '樹上本來', obj: '小鳥', act: '又飛來了', icon: '🐦', unit: '隻' },
+          { subj: '停車場原來', obj: '汽車', act: '又開來了', icon: '🚗', unit: '輛' },
+          { subj: '小華本來', obj: '貼紙', act: '媽媽又送他', icon: '⭐', unit: '張' },
+          { subj: '魚缸裡原有', obj: '小魚', act: '爸爸又放進', icon: '🐠', unit: '條' }
+        ];
+        const it = items[Math.floor(Math.random() * items.length)];
+        return {
+          a: a, b: b, op: '+', ans: a + b, unit: it.unit,
+          iconA: it.icon, iconB: it.icon,
+          labelA: '原來的' + it.obj, labelB: '又增加的' + it.obj,
+          plainText: `${it.subj}有 ${a} ${it.unit}${it.obj}，${it.act} ${b} ${it.unit}${it.obj}，現在一共有幾${it.unit}${it.obj}？`,
+          richHtml: `${toRuby(it.subj + '有')} <span class="kw-num">${a}</span> ${toRuby(it.unit + it.obj + '，')}<span class="kw-add">${toRuby(it.act)}</span> <span class="kw-num">${b}</span> ${toRuby(it.unit + it.obj + '，現在')}<span class="kw-add">${toRuby('一共有')}</span>${toRuby('幾' + it.unit + it.obj + '？')}`
+        };
+      }
+    },
+    // 3. 拿走型（減法）
+    {
+      category: 'sub',
+      badge: '➖ 拿走型（還剩下）',
+      visualType: 'takeaway',
+      build: function(a, b) {
+        const items = [
+          { subj: '桌上有', obj: '餅乾', act: '弟弟吃掉了', icon: '🍪', unit: '塊' },
+          { subj: '樹上有', obj: '香蕉', act: '猴子摘走了', icon: '🍌', unit: '根' },
+          { subj: '小美買了', obj: '鉛筆', act: '送給同學', icon: '✏️', unit: '枝' },
+          { subj: '草地上有', obj: '小白兔', act: '跑走了', icon: '🐰', unit: '隻' }
+        ];
+        const it = items[Math.floor(Math.random() * items.length)];
+        return {
+          a: a, b: b, op: '-', ans: a - b, unit: it.unit,
+          iconA: it.icon,
+          labelA: `原有 ${a} ${it.unit}${it.obj}，劃掉 ${b} ${it.unit}`,
+          plainText: `${it.subj} ${a} ${it.unit}${it.obj}，${it.act} ${b} ${it.unit}${it.obj}，還剩下幾${it.unit}${it.obj}？`,
+          richHtml: `${toRuby(it.subj)} <span class="kw-num">${a}</span> ${toRuby(it.unit + it.obj + '，')}<span class="kw-sub">${toRuby(it.act)}</span> <span class="kw-num">${b}</span> ${toRuby(it.unit + it.obj + '，')}<span class="kw-sub">${toRuby('還剩下')}</span>${toRuby('幾' + it.unit + it.obj + '？')}`
+        };
+      }
+    },
+    // 4. 比較型（減法：隨機出題「誰比誰多幾個」與「誰比誰少幾個」）
+    {
+      category: 'compare',
+      badge: '⚖️ 比較型（多幾個／少幾個）',
+      visualType: 'compare',
+      build: function(a, b) {
+        const items = [
+          { p1: '哥哥', p2: '妹妹', obj1: '糖果', obj2: '糖果', qObj: '糖果', icon1: '🍬', icon2: '🍭', unit: '顆' },
+          { p1: '桌子上', p2: '盤子裡', obj1: '紅花', obj2: '黃花', qObj: '花', icon1: '🌺', icon2: '🌼', unit: '朵' },
+          { p1: '草地上', p2: '草地上', obj1: '小狗', obj2: '小貓', icon1: '🐶', icon2: '🐱', unit: '隻', samePlace: true },
+          { p1: '箱子裡', p2: '箱子裡', obj1: '籃球', obj2: '足球', icon1: '🏀', icon2: '⚽', unit: '顆', samePlace: true }
+        ];
+        const it = items[Math.floor(Math.random() * items.length)];
+        const askMore = Math.random() < 0.5; // true: 問「比...多」, false: 問「比...少」
+
+        if (it.samePlace) {
+          if (askMore) {
+            return {
+              a: a, b: b, op: '-', ans: a - b, unit: it.unit,
+              iconA: it.icon1, iconB: it.icon2,
+              labelA: `${it.obj1} (${a}${it.unit})`, labelB: `${it.obj2} (${b}${it.unit})`,
+              plainText: `${it.p1}有 ${a} ${it.unit}${it.obj1}，和 ${b} ${it.unit}${it.obj2}，${it.obj1}比${it.obj2}多幾${it.unit}？`,
+              richHtml: `${toRuby(it.p1 + '有')} <span class="kw-num">${a}</span> ${toRuby(it.unit + it.obj1 + '，和')} <span class="kw-num">${b}</span> ${toRuby(it.unit + it.obj2 + '，' + it.obj1)}<span class="kw-sub">${toRuby('比')}</span>${toRuby(it.obj2)}<span class="kw-sub">${toRuby('多幾' + it.unit)}</span>？`
+            };
+          } else {
+            return {
+              a: a, b: b, op: '-', ans: a - b, unit: it.unit,
+              iconA: it.icon1, iconB: it.icon2,
+              labelA: `${it.obj1} (${a}${it.unit})`, labelB: `${it.obj2} (${b}${it.unit})`,
+              plainText: `${it.p1}有 ${a} ${it.unit}${it.obj1}，和 ${b} ${it.unit}${it.obj2}，${it.obj2}比${it.obj1}少幾${it.unit}？`,
+              richHtml: `${toRuby(it.p1 + '有')} <span class="kw-num">${a}</span> ${toRuby(it.unit + it.obj1 + '，和')} <span class="kw-num">${b}</span> ${toRuby(it.unit + it.obj2 + '，' + it.obj2)}<span class="kw-sub">${toRuby('比')}</span>${toRuby(it.obj1)}<span class="kw-sub">${toRuby('少幾' + it.unit)}</span>？`
+            };
+          }
+        }
+
+        if (askMore) {
+          return {
+            a: a, b: b, op: '-', ans: a - b, unit: it.unit,
+            iconA: it.icon1, iconB: it.icon2,
+            labelA: `${it.p1} (${a}${it.unit})`, labelB: `${it.p2} (${b}${it.unit})`,
+            plainText: `${it.p1}有 ${a} ${it.unit}${it.obj1}，${it.p2}有 ${b} ${it.unit}${it.obj2}，${it.p1}比${it.p2}多幾${it.unit}${it.qObj}？`,
+            richHtml: `${toRuby(it.p1 + '有')} <span class="kw-num">${a}</span> ${toRuby(it.unit + it.obj1 + '，' + it.p2 + '有')} <span class="kw-num">${b}</span> ${toRuby(it.unit + it.obj2 + '，' + it.p1)}<span class="kw-sub">${toRuby('比')}</span>${toRuby(it.p2)}<span class="kw-sub">${toRuby('多幾' + it.unit + it.qObj)}</span>？`
+          };
+        } else {
+          return {
+            a: a, b: b, op: '-', ans: a - b, unit: it.unit,
+            iconA: it.icon1, iconB: it.icon2,
+            labelA: `${it.p1} (${a}${it.unit})`, labelB: `${it.p2} (${b}${it.unit})`,
+            plainText: `${it.p1}有 ${a} ${it.unit}${it.obj1}，${it.p2}有 ${b} ${it.unit}${it.obj2}，${it.p2}比${it.p1}少幾${it.unit}${it.qObj}？`,
+            richHtml: `${toRuby(it.p1 + '有')} <span class="kw-num">${a}</span> ${toRuby(it.unit + it.obj1 + '，' + it.p2 + '有')} <span class="kw-num">${b}</span> ${toRuby(it.unit + it.obj2 + '，' + it.p2)}<span class="kw-sub">${toRuby('比')}</span>${toRuby(it.p1)}<span class="kw-sub">${toRuby('少幾' + it.unit + it.qObj)}</span>？`
+          };
+        }
+      }
+    }
+  ];
+
+  const TOTAL_QUESTIONS = 15;
+  let selectedSeat = "";
+  let gameMode = "all";
+  let showVisual = true;
+  let autoTts = true;
+  let showBopomofo = true;
+  let questions = [];
+  let currentIdx = 0;
+  let score = 10;
+  let currentStep = 1;
+  let step1MistakeCount = 0;
+  let wrongList = [];
+  let startTime = 0;
+  let elapsedSeconds = 0;
+  let timerInterval = null;
+  let isAnsweringLocked = false;
+  let cloudApiUrl = "";
+  let classRecords = [];
+  let pollInterval = null;
+  let clearConfirmState = false;
+  let currentShareUrl = "";
+
+  /* 語音朗讀功能 */
+  function speakText(text) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-TW';
+      utter.rate = 0.88;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {}
+  }
+
+  function speakCurrentQuestion() {
+    playTone('click');
+    if (questions[currentIdx]) {
+      speakText(questions[currentIdx].plainText);
+    }
+  }
+
+  /* 注音開關 */
+  function toggleBopomofoFromCheckbox(checked) {
+    showBopomofo = checked;
+    document.body.classList.toggle('hide-bopomofo', !showBopomofo);
+  }
+
+  function toggleBopomofo() {
+    playTone('click');
+    showBopomofo = !showBopomofo;
+    document.getElementById('bopomofoDefault').checked = showBopomofo;
+    document.body.classList.toggle('hide-bopomofo', !showBopomofo);
+  }
+
+  /* 音效引擎 */
+  let audioCtx = null;
+  function playTone(type) {
+    try {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+
+      if (type === 'click') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      } else if (type === 'step') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, now);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
+        osc.start(now);
+        osc.stop(now + 0.14);
+      } else if (type === 'correct') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.setValueAtTime(880, now + 0.1);
+        gain.gain.setValueAtTime(0.25, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (type === 'win') {
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, idx) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(freq, now + idx * 0.12);
+          g.gain.setValueAtTime(0.22, now + idx * 0.12);
+          g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.25);
+          o.start(now + idx * 0.12);
+          o.stop(now + idx * 0.12 + 0.25);
+        });
+      }
+    } catch (e) {}
+  }
+
+  function initApp() {
+    initSeatGrid();
+    initNumpad();
+    loadLocalRecords();
+    initCloudFromUrlOrStorage();
+    renderLeaderboard();
+    renderTeacherLiveView();
+
+    document.getElementById('step1Instruction').innerHTML = toRuby('第 1 步：想一想，要用「加法」還是「減法」？請點選正確算式！');
+    document.getElementById('step2Instruction').innerHTML = toRuby('第 2 步：算式列對了！請點選正確答案：');
+
+    window.addEventListener('keydown', function(e) {
+      if (!document.getElementById('gameScreen').classList.contains('active')) return;
+      if (currentStep === 2 && e.key >= '0' && e.key <= '9') {
+        handleAnswer(parseInt(e.key, 10));
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+
+  function initSeatGrid() {
+    const grid = document.getElementById('seatGrid');
+    grid.innerHTML = '';
+    for (let i = 1; i <= 35; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'seat-btn';
+      btn.textContent = i;
+      btn.dataset.seat = String(i);
+      btn.onclick = function() { selectSeat(String(i)); };
+      grid.appendChild(btn);
+    }
+  }
+
+  function initNumpad() {
+    const pad = document.getElementById('numpad');
+    pad.innerHTML = '';
+    for (let i = 0; i <= 10; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'num-btn';
+      btn.textContent = i;
+      btn.onclick = function() { handleAnswer(i); };
+      pad.appendChild(btn);
+    }
+  }
+
+  function selectSeat(seatStr) {
+    playTone('click');
+    selectedSeat = seatStr;
+    document.getElementById('manualSeatInput').value = seatStr;
+    document.getElementById('selectedSeatLabel').textContent = '已選取：' + seatStr + ' 號';
+    document.querySelectorAll('.seat-btn').forEach(function(b) {
+      b.classList.toggle('selected', b.dataset.seat === seatStr);
+    });
+  }
+
+  function onManualSeatInput(val) {
+    const num = parseInt(val, 10);
+    if (num >= 1 && num <= 50) {
+      selectedSeat = String(num);
+      document.getElementById('selectedSeatLabel').textContent = '已選取：' + selectedSeat + ' 號';
+      document.querySelectorAll('.seat-btn').forEach(function(b) {
+        b.classList.toggle('selected', b.dataset.seat === selectedSeat);
+      });
+    } else {
+      selectedSeat = '';
+      document.getElementById('selectedSeatLabel').textContent = '尚未選擇';
+    }
+  }
+
+  function selectMode(mode, el) {
+    playTone('click');
+    gameMode = mode;
+    document.querySelectorAll('.mode-pill').forEach(function(p) { p.classList.remove('active'); });
+    el.classList.add('active');
+  }
+
+  function safeStorageGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function safeStorageSet(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+
+  function initCloudFromUrlOrStorage() {
+    const params = new URLSearchParams(window.location.search);
+    const urlApi = params.get('api');
+    const savedApi = safeStorageGet('math_wp_cloud_api');
+
+    if (urlApi && urlApi.indexOf('https://script.google.com/') === 0) {
+      cloudApiUrl = urlApi;
+      safeStorageSet('math_wp_cloud_api', cloudApiUrl);
+    } else if (savedApi) {
+      cloudApiUrl = savedApi;
+    }
+
+    if (window.location.protocol.indexOf('http') === 0) {
+      document.getElementById('publicGameUrlInput').value = window.location.href.split('?')[0];
+    }
+
+    updateCloudUI();
+    if (cloudApiUrl) {
+      fetchCloudData(false);
+      startPolling();
+    }
+  }
+
+  function updateCloudUI() {
+    const pill = document.getElementById('cloudStatusPill');
+    const qrSec = document.getElementById('qrSection');
+    if (cloudApiUrl) {
+      pill.classList.add('connected');
+      pill.textContent = '🟢 雲端即時連線中 (全班同步)';
+      document.getElementById('apiUrlInput').value = cloudApiUrl;
+      generateShareQR();
+      qrSec.style.display = 'block';
+    } else {
+      pill.classList.remove('connected');
+      pill.textContent = '⚪ 單機模式 (點此設定雲端)';
+      qrSec.style.display = 'none';
+    }
+  }
+
+  function openCloudModal() {
+    playTone('click');
+    updateCloudUI();
+    document.getElementById('cloudModal').classList.add('show');
+  }
+
+  function closeCloudModal() {
+    document.getElementById('cloudModal').classList.remove('show');
+  }
+
+  function copyAppsScript() {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(APPS_SCRIPT_TEMPLATE).then(function() {
+        document.getElementById('copySuccessTip').textContent = '✅ 已複製程式碼！';
+        setTimeout(function() { document.getElementById('copySuccessTip').textContent = ''; }, 3000);
+      });
+    }
+  }
+
+  async function saveCloudUrl() {
+    const val = document.getElementById('apiUrlInput').value.trim();
+    const testBox = document.getElementById('connectionTestResult');
+    if (val.indexOf('https://script.google.com/') !== 0 || val.slice(-5) !== '/exec') {
+      testBox.style.color = '#D32F2F';
+      testBox.textContent = '❌ 網址格式不正確，請確認是以 https://script.google.com/ 開頭、/exec 結尾！';
+      return;
+    }
+
+    testBox.style.color = '#1976D2';
+    testBox.textContent = '⏳ 正在測試與 Google 試算表的連線...';
+
+    try {
+      const res = await fetch(val + '?t=' + Date.now());
+      const data = await res.json();
+      if (Array.isArray(data)) {
+        cloudApiUrl = val;
+        safeStorageSet('math_wp_cloud_api', cloudApiUrl);
+        classRecords = data;
+        updateCloudUI();
+        updateSeatDoneBadges();
+        renderLeaderboard();
+        renderTeacherLiveView();
+        startPolling();
+        testBox.style.color = '#2E7D32';
+        testBox.textContent = '✅ 連線成功！目前已同步到 ' + data.length + ' 筆班級資料。';
+      } else {
+        throw new Error('bad format');
+      }
+    } catch (err) {
+      testBox.style.color = '#D32F2F';
+      testBox.textContent = '❌ 連線失敗！請檢查 Apps Script 部署時「誰可以存取」是否設為「所有人」。';
+    }
+  }
+
+  function disconnectCloud() {
+    cloudApiUrl = '';
+    try { localStorage.removeItem('math_wp_cloud_api'); } catch (e) {}
+    if (pollInterval) clearInterval(pollInterval);
+    document.getElementById('connectionTestResult').textContent = '';
+    updateCloudUI();
+  }
+
+  function generateShareQR() {
+    const customBase = document.getElementById('publicGameUrlInput').value.trim();
+    const fallbackBase = window.location.href.split('?')[0];
+    const baseUrl = customBase || fallbackBase;
+    currentShareUrl = baseUrl + '?api=' + encodeURIComponent(cloudApiUrl);
+
+    document.getElementById('shareUrlBox').textContent = currentShareUrl;
+
+    const qrDisplay = document.getElementById('qrcodeDisplay');
+    qrDisplay.innerHTML = '<img src="https://quickchart.io/qr?size=210&text=' + encodeURIComponent(currentShareUrl) + '" alt="QR Code" style="width:210px;height:210px;border-radius:12px;border:4px solid #FFF;box-shadow:0 4px 10px rgba(0,0,0,0.1);">';
+
+    const isLocalFile = currentShareUrl.indexOf('file://') === 0 || currentShareUrl.indexOf('about:') === 0;
+    document.getElementById('localFileWarn').style.display = isLocalFile ? 'block' : 'none';
+  }
+
+  function copyShareUrl() {
+    if (!currentShareUrl) return;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(currentShareUrl).then(function() {
+        alert('已複製全班連線網址！可直接貼到班級群組或 Classroom。');
+      });
+    }
+  }
+
+  function startPolling() {
+    if (pollInterval) clearInterval(pollInterval);
+    pollInterval = setInterval(function() {
+      fetchCloudData(false);
+    }, 5000);
+  }
+
+  async function fetchCloudData(showAlert) {
+    if (!cloudApiUrl) return;
+    try {
+      const res = await fetch(cloudApiUrl + '?t=' + Date.now());
+      const data = await res.json();
+      if (Array.isArray(data)) {
+        classRecords = data;
+        updateSeatDoneBadges();
+        renderLeaderboard();
+        renderTeacherLiveView();
+        if (showAlert) {
+          document.getElementById('teacherSyncHint').textContent = '已同步最新資料（' + new Date().toLocaleTimeString() + '）';
+        }
+      }
+    } catch (err) {}
+  }
+
+  async function pushProgressToCloud(status) {
+    if (!cloudApiUrl || !selectedSeat) return;
+    const name = document.getElementById('studentNameInput').value.trim() || (selectedSeat + '號同學');
+    const payload = {
+      seat: selectedSeat,
+      name: name,
+      score: score,
+      time: elapsedSeconds,
+      progress: currentIdx,
+      status: status
+    };
+    try {
+      const formBody = new URLSearchParams();
+      formBody.append('data', JSON.stringify(payload));
+      await fetch(cloudApiUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: formBody
+      });
+    } catch (e) {}
+  }
+
+  function generateWordQuestions() {
+    const list = [];
+    let pool = STORY_TEMPLATES;
+    if (gameMode === 'add') {
+      pool = STORY_TEMPLATES.filter(t => t.category === 'add');
+    } else if (gameMode === 'sub') {
+      pool = STORY_TEMPLATES.filter(t => t.category === 'sub');
+    } else if (gameMode === 'compare') {
+      pool = STORY_TEMPLATES.filter(t => t.category === 'compare');
+    }
+
+    let lastSignature = '';
+    while (list.length < TOTAL_QUESTIONS) {
+      const tpl = pool[Math.floor(Math.random() * pool.length)];
+      let a, b;
+      if (tpl.category === 'add') {
+        a = Math.floor(Math.random() * 8) + 1;
+        b = Math.floor(Math.random() * (10 - a)) + 1;
+      } else if (tpl.category === 'sub') {
+        a = Math.floor(Math.random() * 8) + 3;
+        b = Math.floor(Math.random() * (a - 1)) + 1;
+      } else {
+        a = Math.floor(Math.random() * 7) + 4;
+        b = Math.floor(Math.random() * (a - 1)) + 1;
+      }
+      const sig = tpl.badge + a + '_' + b;
+      if (sig !== lastSignature) {
+        lastSignature = sig;
+        const qObj = tpl.build(a, b);
+        qObj.badge = tpl.badge;
+        qObj.visualType = tpl.visualType;
+        list.push(qObj);
+      }
+    }
+    return list;
+  }
+
+  function startGame() {
+    if (!selectedSeat) {
+      alert('請先點選或輸入你的座號喔！');
+      return;
+    }
+    playTone('click');
+    showVisual = document.getElementById('visualHelperDefault').checked;
+    autoTts = document.getElementById('autoTtsDefault').checked;
+    showBopomofo = document.getElementById('bopomofoDefault').checked;
+    document.body.classList.toggle('hide-bopomofo', !showBopomofo);
+
+    questions = generateWordQuestions();
+    currentIdx = 0;
+    score = 10;
+    wrongList = [];
+    elapsedSeconds = 0;
+    isAnsweringLocked = false;
+
+    const name = document.getElementById('studentNameInput').value.trim();
+    document.getElementById('playerBadge').textContent = '🧑‍🎓 ' + selectedSeat + ' 號 ' + name;
+    document.getElementById('scoreBadge').textContent = '⭐ ' + score + ' 分';
+    document.getElementById('timerBadge').textContent = '⏱️ 00:00';
+
+    if (timerInterval) clearInterval(timerInterval);
+    startTime = Date.now();
+    timerInterval = setInterval(function() {
+      elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+      const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+      const secs = String(elapsedSeconds % 60).padStart(2, '0');
+      document.getElementById('timerBadge').textContent = '⏱️ ' + mins + ':' + secs;
+    }, 500);
+
+    showScreen('gameScreen');
+    renderQuestion();
+    pushProgressToCloud('playing');
+  }
+
+  function renderQuestion() {
+    const q = questions[currentIdx];
+    currentStep = 1;
+    step1MistakeCount = 0;
+
+    document.getElementById('qCounter').textContent = '第 ' + (currentIdx + 1) + ' / ' + TOTAL_QUESTIONS + ' 題';
+    document.getElementById('progressBar').style.width = ((currentIdx / TOTAL_QUESTIONS) * 100) + '%';
+    document.getElementById('qTypeBadge').textContent = q.badge;
+    document.getElementById('storyText').innerHTML = q.richHtml;
+    document.getElementById('feedbackToast').textContent = '';
+
+    renderVisualHelper(q);
+    renderStep1Choices(q);
+
+    document.getElementById('step1Box').style.display = 'block';
+    document.getElementById('step2Box').style.display = 'none';
+
+    if (autoTts) {
+      setTimeout(function() { speakText(q.plainText); }, 250);
+    }
+  }
+
+  function toggleVisualHelper() {
+    playTone('click');
+    showVisual = !showVisual;
+    renderVisualHelper(questions[currentIdx]);
+  }
+
+  function renderVisualHelper(q) {
+    const box = document.getElementById('visualHelperBox');
+    if (!showVisual) {
+      box.style.display = 'none';
+      return;
+    }
+    box.style.display = 'flex';
+    box.innerHTML = '';
+
+    if (q.visualType === 'combine') {
+      const row = document.createElement('div');
+      row.className = 'visual-row';
+      let iconsA = '';
+      for (let i = 0; i < q.a; i++) iconsA += '<span class="item-icon">' + q.iconA + '</span>';
+      let iconsB = '';
+      for (let i = 0; i < q.b; i++) iconsB += '<span class="item-icon">' + q.iconB + '</span>';
+      row.innerHTML = '<div>' + iconsA + '</div><span style="font-weight:900;font-size:1.3rem;color:#2E7D32;">與</span><div>' + iconsB + '</div>';
+      box.appendChild(row);
+    } else if (q.visualType === 'takeaway') {
+      const row = document.createElement('div');
+      row.className = 'visual-row';
+      let html = '';
+      for (let i = 0; i < q.a; i++) {
+        const crossed = i >= (q.a - q.b);
+        html += '<span class="item-icon ' + (crossed ? 'crossed' : '') + '">' + q.iconA + '</span>';
+      }
+      html += '<span style="font-size:0.85rem;font-weight:900;color:#666;margin-left:6px;">(' + q.labelA + ')</span>';
+      row.innerHTML = html;
+      box.appendChild(row);
+    } else if (q.visualType === 'compare') {
+      const r1 = document.createElement('div');
+      r1.className = 'visual-row';
+      let h1 = '<span class="visual-label">' + q.labelA + '</span>';
+      for (let i = 0; i < q.a; i++) h1 += '<span class="item-icon">' + q.iconA + '</span>';
+      r1.innerHTML = h1;
+
+      const r2 = document.createElement('div');
+      r2.className = 'visual-row';
+      let h2 = '<span class="visual-label">' + q.labelB + '</span>';
+      for (let i = 0; i < q.b; i++) h2 += '<span class="item-icon">' + q.iconB + '</span>';
+      r2.innerHTML = h2;
+
+      box.appendChild(r1);
+      box.appendChild(r2);
+    }
+  }
+
+  function renderStep1Choices(q) {
+    const box = document.getElementById('eqChoicesBox');
+    box.innerHTML = '';
+
+    const correctEq = q.a + ' ' + q.op + ' ' + q.b;
+    const wrongOp = q.op === '+' ? '-' : '+';
+    const wrongEq = q.a + ' ' + wrongOp + ' ' + q.b;
+
+    const options = [
+      { label: correctEq, isCorrect: true },
+      { label: wrongEq, isCorrect: false }
+    ];
+    if (Math.random() < 0.5) options.reverse();
+
+    options.forEach(function(opt) {
+      const btn = document.createElement('button');
+      btn.className = 'eq-choice-btn';
+      btn.textContent = opt.label;
+      btn.onclick = function() {
+        if (opt.isCorrect) {
+          playTone('step');
+          currentStep = 2;
+          document.getElementById('step1Box').style.display = 'none';
+          document.getElementById('step2Box').style.display = 'block';
+          document.getElementById('solveA').textContent = q.a;
+          document.getElementById('solveOp').textContent = q.op;
+          document.getElementById('solveB').textContent = q.b;
+          document.getElementById('answerSlot').textContent = '?';
+          document.getElementById('solveUnit').innerHTML = toRuby(q.unit);
+          document.getElementById('feedbackToast').style.color = '#1565C0';
+          document.getElementById('feedbackToast').textContent = '👍 算式列對了！現在請算出答案！';
+        } else {
+          playTone('wrong');
+          step1MistakeCount++;
+          btn.classList.add('wrong-shake');
+          btn.disabled = true;
+          document.getElementById('feedbackToast').style.color = '#D32F2F';
+          const hint = q.op === '+'
+            ? '💡 題目有綠色關鍵字（合起來/又來了），要用「加法 +」喔！'
+            : '💡 題目有紅色關鍵字（吃掉/跑走/剩下/比...多/比...少），要用「減法 -」喔！';
+          document.getElementById('feedbackToast').textContent = hint;
+        }
+      };
+      box.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(val) {
+    if (isAnsweringLocked || currentStep !== 2) return;
+    isAnsweringLocked = true;
+
+    const q = questions[currentIdx];
+    const slot = document.getElementById('answerSlot');
+    const toast = document.getElementById('feedbackToast');
+    slot.textContent = val;
+
+    if (val === q.ans) {
+      playTone('correct');
+      const earned = step1MistakeCount === 0 ? 6 : 4;
+      score += earned;
+      document.getElementById('scoreBadge').textContent = '⭐ ' + score + ' 分';
+      toast.style.color = '#2E7D32';
+      toast.textContent = '🎉 答對了！' + q.a + ' ' + q.op + ' ' + q.b + ' = ' + q.ans + ' ' + q.unit + '！';
+    } else {
+      playTone('wrong');
+      toast.style.color = '#D32F2F';
+      toast.textContent = '💡 正確答案是 ' + q.ans + ' ' + q.unit + ' 喔！';
+      wrongList.push({
+        story: q.plainText,
+        correctEq: q.a + ' ' + q.op + ' ' + q.b + ' = ' + q.ans + ' ' + q.unit,
+        userAns: val
+      });
+    }
+
+    currentIdx++;
+    if (currentIdx % 2 === 0 && currentIdx < TOTAL_QUESTIONS) {
+      pushProgressToCloud('playing');
+    }
+
+    setTimeout(function() {
+      isAnsweringLocked = false;
+      if (currentIdx < TOTAL_QUESTIONS) {
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }, val === q.ans ? 700 : 1300);
+  }
+
+  async function finishGame() {
+    clearInterval(timerInterval);
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    playTone('win');
+    document.getElementById('progressBar').style.width = '100%';
+
+    const name = document.getElementById('studentNameInput').value.trim() || (selectedSeat + '號同學');
+    saveLocalRecord({
+      seat: selectedSeat,
+      name: name,
+      score: score,
+      time: elapsedSeconds,
+      progress: TOTAL_QUESTIONS,
+      status: 'finished'
+    });
+
+    if (cloudApiUrl) {
+      document.getElementById('syncStatusMsg').textContent = '⏳ 正在將成績同步至全班排行榜...';
+      await pushProgressToCloud('finished');
+      setTimeout(async function() {
+        await fetchCloudData(false);
+        const sorted = getSortedFinishedRecords();
+        const myRank = sorted.findIndex(function(r) { return String(r.seat) === String(selectedSeat); }) + 1;
+        document.getElementById('finalTimeText').textContent = '花費時間：' + elapsedSeconds + ' 秒 ｜ 全班即時第 ' + (myRank || 1) + ' 名';
+        document.getElementById('syncStatusMsg').textContent = '☁️ 成績已成功同步至全班雲端排行榜！';
+      }, 1200);
+    } else {
+      document.getElementById('syncStatusMsg').textContent = '📱 已儲存於本機排行榜';
+    }
+
+    const sorted = getSortedFinishedRecords();
+    const myRank = sorted.findIndex(function(r) { return String(r.seat) === String(selectedSeat); }) + 1;
+
+    document.getElementById('resultPlayerInfo').textContent = '🧑‍🎓 ' + selectedSeat + ' 號 ' + name + ' 挑戰完成！';
+    document.getElementById('finalScoreText').textContent = score + ' 分';
+    document.getElementById('finalTimeText').textContent = '花費時間：' + elapsedSeconds + ' 秒 ｜ 目前班級第 ' + (myRank || 1) + ' 名';
+
+    const wrongBox = document.getElementById('wrongBookSection');
+    const wrongContainer = document.getElementById('wrongList');
+    if (wrongList.length > 0) {
+      wrongBox.style.display = 'block';
+      wrongContainer.innerHTML = wrongList.map(function(w) {
+        return '<div class="wrong-item">📖 ' + w.story + '<br><span style="color:#2E7D32;">✅ 正確算式：' + w.correctEq + '</span> <span style="color:#C62828;">(你寫 ' + w.userAns + ')</span></div>';
+      }).join('');
+    } else {
+      wrongBox.style.display = 'none';
+    }
+
+    showScreen('resultScreen');
+  }
+
+  function loadLocalRecords() {
+    try {
+      const raw = safeStorageGet('math_wp_records');
+      if (raw) classRecords = JSON.parse(raw);
+    } catch (e) {
+      classRecords = [];
+    }
+    updateSeatDoneBadges();
+  }
+
+  function saveLocalRecord(rec) {
+    const idx = classRecords.findIndex(function(r) { return String(r.seat) === String(rec.seat); });
+    if (idx >= 0) {
+      const old = classRecords[idx];
+      if (old.status === 'finished') {
+        const isBetter = rec.score > old.score || (rec.score === old.score && rec.time < old.time);
+        if (isBetter) classRecords[idx] = rec;
+      } else {
+        classRecords[idx] = rec;
+      }
+    } else {
+      classRecords.push(rec);
+    }
+    safeStorageSet('math_wp_records', JSON.stringify(classRecords));
+    updateSeatDoneBadges();
+  }
+
+  function updateSeatDoneBadges() {
+    const finishedSeats = new Set(classRecords.filter(function(r) { return r.status === 'finished'; }).map(function(r) { return String(r.seat); }));
+    document.querySelectorAll('.seat-btn').forEach(function(btn) {
+      btn.classList.toggle('done', finishedSeats.has(btn.dataset.seat));
+    });
+  }
+
+  function getSortedFinishedRecords() {
+    return classRecords
+      .filter(function(r) { return r.status === 'finished'; })
+      .sort(function(a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.time - b.time;
+      });
+  }
+
+  function renderLeaderboard() {
+    const sorted = getSortedFinishedRecords();
+    const podium = document.getElementById('podiumBox');
+    const tbody = document.getElementById('rankTableBody');
+
+    if (sorted.length === 0) {
+      podium.innerHTML = '<div style="color:#888; padding:30px 0; font-weight:700;">目前還沒有完賽紀錄，快來搶下第一名吧！</div>';
+      tbody.innerHTML = '';
+      return;
+    }
+
+    const top3 = [sorted[0], sorted[1], sorted[2]];
+    const medals = ['🥇 第1名', '🥈 第2名', '🥉 第3名'];
+    podium.innerHTML = top3.map(function(item, idx) {
+      if (!item) return '';
+      return '<div class="podium-item podium-' + (idx + 1) + '">' +
+        '<div style="font-size:1.1rem;">' + medals[idx] + '</div>' +
+        '<div style="font-size:1.25rem; margin:4px 0;">' + item.seat + ' 號</div>' +
+        '<div style="font-size:0.85rem; color:#444;">' + (item.name || '') + '</div>' +
+        '<div style="font-size:1.1rem; color:#BF360C; margin-top:4px;">' + item.score + '分 (' + item.time + 's)</div>' +
+      '</div>';
+    }).join('');
+
+    tbody.innerHTML = sorted.map(function(r, i) {
+      return '<tr>' +
+        '<td>' + (i + 1) + '</td>' +
+        '<td><strong>' + r.seat + ' 號</strong></td>' +
+        '<td>' + (r.name || '-') + '</td>' +
+        '<td style="color:#2E7D32;">' + r.score + ' 分</td>' +
+        '<td>' + r.time + ' 秒</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function renderTeacherLiveView() {
+    const grid = document.getElementById('liveGrid');
+    const summary = document.getElementById('liveStatsSummary');
+    const sortedBySeat = classRecords.slice().sort(function(a, b) { return Number(a.seat) - Number(b.seat); });
+
+    const finishedCount = sortedBySeat.filter(function(r) { return r.status === 'finished'; }).length;
+    summary.textContent = '目前連線人數：' + sortedBySeat.length + ' 人 ｜ 已完賽：' + finishedCount + ' 人';
+
+    if (sortedBySeat.length === 0) {
+      grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:30px; color:#888; font-weight:700;">等待學生掃描 QR Code 並輸入座號開始作答...</div>';
+      return;
+    }
+
+    grid.innerHTML = sortedBySeat.map(function(r) {
+      const isDone = r.status === 'finished';
+      return '<div class="live-card ' + (isDone ? 'finished' : 'playing') + '">' +
+        '<div style="font-size:1.2rem; font-weight:900;">' + r.seat + ' 號</div>' +
+        '<div style="font-size:0.85rem; color:#555; margin-bottom:4px;">' + (r.name || '') + '</div>' +
+        '<div style="font-weight:900; color:' + (isDone ? '#2E7D32' : '#1565C0') + ';">' +
+          (isDone ? ('✅ ' + r.score + '分 (' + r.time + 's)') : ('✏️ 第 ' + r.progress + '/' + TOTAL_QUESTIONS + ' 題')) +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function handleClearRecords() {
+    const btn = document.getElementById('clearRankBtn');
+    if (!clearConfirmState) {
+      clearConfirmState = true;
+      btn.textContent = '⚠️ 確定清空？再按一次';
+      setTimeout(function() {
+        clearConfirmState = false;
+        btn.textContent = '🗑️ 清空紀錄';
+      }, 3500);
+      return;
+    }
+    clearConfirmState = false;
+    btn.textContent = '🗑️ 清空紀錄';
+    classRecords = [];
+    try { localStorage.removeItem('math_wp_records'); } catch (e) {}
+    updateSeatDoneBadges();
+    renderLeaderboard();
+    renderTeacherLiveView();
+
+    if (cloudApiUrl) {
+      fetch(cloudApiUrl + '?action=clear&t=' + Date.now()).catch(function() {});
+    }
+  }
+
+  function exportCSV() {
+    const sorted = getSortedFinishedRecords();
+    if (sorted.length === 0) {
+      alert('目前沒有成績可以匯出喔！');
+      return;
+    }
+    let csv = '\uFEFF名次,座號,姓名,最高分,完成秒數\n';
+    sorted.forEach(function(r, idx) {
+      csv += (idx + 1) + ',' + r.seat + ',' + (r.name || '') + ',' + r.score + ',' + r.time + '\n';
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '一年級10以內應用問題注音版成績單_' + new Date().toISOString().slice(0,10) + '.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function showScreen(screenId) {
+    playTone('click');
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
+    document.getElementById(screenId).classList.add('active');
+    if (screenId === 'rankScreen') renderLeaderboard();
+    if (screenId === 'teacherScreen') renderTeacherLiveView();
+  }
+</script>
+</body>
+</html>
